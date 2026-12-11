@@ -1,0 +1,373 @@
+---
+// Página de cotización: mismo diseño para los tres idiomas
+const lang = (Astro.currentLocale ?? 'es') as 'es' | 'en' | 'pt';
+
+const copy = {
+  es: {
+    home: '/', back: 'Volver al inicio',
+    title: 'Cotizar proyecto',
+    lead: 'Completá el formulario y te enviamos una propuesta detallada en menos de 48 hs hábiles.',
+    mailLabel: '¿Preferís escribirnos?',
+    name: 'Nombre completo', namePh: 'Juan Pérez',
+    service: 'Servicio de interés', servicePh: 'Seleccioná una opción',
+    services: ['Desarrollo de Software', 'Diseño Web', 'App Mobile', 'ERP / CRM', 'Integraciones', 'Automatización', 'Otro'],
+    company: 'Empresa', companyPh: 'Mi Empresa S.A.',
+    email: 'Email', emailPh: 'juan@empresa.com',
+    industry: 'Rubro', industryPh: 'Repuestos, construcción, salud…',
+    phone: 'Teléfono', phonePh: '+54 9 11 …',
+    message: 'Contanos tu idea', messagePh: 'Qué necesitás, en qué etapa estás y cuándo querés empezar…',
+    optional: 'opcional',
+    send: 'Enviar solicitud', sending: 'Enviando…',
+    ok: 'Listo, recibimos tu solicitud. Te contactamos pronto.',
+    err: 'No pudimos enviarla. Probá de nuevo o escribinos por mail.',
+  },
+  en: {
+    home: '/en/', back: 'Back to home',
+    title: 'Get a quote',
+    lead: 'Fill in the form and we will send you a detailed proposal within 48 business hours.',
+    mailLabel: 'Prefer to email us?',
+    name: 'Full name', namePh: 'John Smith',
+    service: 'Service of interest', servicePh: 'Select an option',
+    services: ['Software Development', 'Web Design', 'Mobile App', 'ERP / CRM', 'Integrations', 'Automation', 'Other'],
+    company: 'Company', companyPh: 'My Company Inc.',
+    email: 'Email', emailPh: 'john@company.com',
+    industry: 'Industry', industryPh: 'Auto parts, construction, healthcare…',
+    phone: 'Phone', phonePh: '+1 555 …',
+    message: 'Tell us your idea', messagePh: 'What you need, what stage you are at and when you want to start…',
+    optional: 'optional',
+    send: 'Send request', sending: 'Sending…',
+    ok: 'Done, we got your request. We will contact you soon.',
+    err: 'We could not send it. Try again or email us.',
+  },
+  pt: {
+    home: '/pt/', back: 'Voltar ao início',
+    title: 'Orçar projeto',
+    lead: 'Preencha o formulário e enviamos uma proposta detalhada em menos de 48 h úteis.',
+    mailLabel: 'Prefere escrever para nós?',
+    name: 'Nome completo', namePh: 'João Silva',
+    service: 'Serviço de interesse', servicePh: 'Selecione uma opção',
+    services: ['Desenvolvimento de Software', 'Design Web', 'App Mobile', 'ERP / CRM', 'Integrações', 'Automação', 'Outro'],
+    company: 'Empresa', companyPh: 'Minha Empresa S.A.',
+    email: 'E-mail', emailPh: 'joao@empresa.com',
+    industry: 'Ramo', industryPh: 'Autopeças, construção, saúde…',
+    phone: 'Telefone', phonePh: '+55 11 …',
+    message: 'Conte-nos sua ideia', messagePh: 'O que você precisa, em que etapa está e quando quer começar…',
+    optional: 'opcional',
+    send: 'Enviar solicitação', sending: 'Enviando…',
+    ok: 'Pronto, recebemos sua solicitação. Entraremos em contato em breve.',
+    err: 'Não conseguimos enviar. Tente de novo ou escreva por e-mail.',
+  },
+}[lang];
+
+// Los valores que llegan a Formspree no cambian
+const serviceValues = ['software', 'web', 'mobile', 'erp', 'integracion', 'automatizacion', 'otro'];
+---
+<section class="quote" data-nav="light">
+  <div class="quote__inner">
+    <!-- Izquierda: título -->
+    <div class="quote__intro">
+      <a href={copy.home} class="quote__back">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5.5 4.5 10 9 14.5" /></svg>
+        {copy.back}
+      </a>
+      <h1 class="quote__title">{copy.title}</h1>
+      <p class="quote__lead">{copy.lead}</p>
+      <p class="quote__mail">
+        {copy.mailLabel}<br />
+        <a href="mailto:gauchino@gauchino.com">gauchino@gauchino.com</a>
+      </p>
+    </div>
+
+    <!-- Derecha: formulario -->
+    <form class="qform" id="formulario" data-sending={copy.sending} data-send={copy.send}>
+      <label class="qfield">
+        <span class="qfield__label">{copy.name}</span>
+        <input type="text" name="name" placeholder={copy.namePh} autocomplete="name" required />
+      </label>
+
+      <label class="qfield">
+        <span class="qfield__label">{copy.service}</span>
+        <select name="servicio" required>
+          <option value="" disabled selected>{copy.servicePh}</option>
+          {copy.services.map((s, i) => <option value={serviceValues[i]}>{s}</option>)}
+        </select>
+      </label>
+
+      <label class="qfield">
+        <span class="qfield__label">{copy.email}</span>
+        <input type="email" name="email" placeholder={copy.emailPh} autocomplete="email" required />
+      </label>
+
+      <label class="qfield">
+        <span class="qfield__label">{copy.phone} <em>({copy.optional})</em></span>
+        <input type="tel" name="telefono" placeholder={copy.phonePh} autocomplete="tel" />
+      </label>
+
+      <label class="qfield">
+        <span class="qfield__label">{copy.company} <em>({copy.optional})</em></span>
+        <input type="text" name="empresa" placeholder={copy.companyPh} autocomplete="organization" />
+      </label>
+
+      <label class="qfield">
+        <span class="qfield__label">{copy.industry} <em>({copy.optional})</em></span>
+        <input type="text" name="rubro" placeholder={copy.industryPh} />
+      </label>
+
+      <label class="qfield qfield--full">
+        <span class="qfield__label">{copy.message}</span>
+        <textarea name="message" rows="5" placeholder={copy.messagePh} required></textarea>
+      </label>
+
+      <div class="qform__foot">
+        <p class="qform__status" role="status" aria-live="polite">
+          <span class="qform__ok" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            {copy.ok}
+          </span>
+          <span class="qform__err" hidden>{copy.err}</span>
+        </p>
+        <button type="submit" class="qform__btn">
+          <span data-btn-label>{copy.send}</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" /></svg>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .quote {
+    min-height: 100svh;
+    background: var(--color-white);
+    color: var(--color-ink);
+    padding: clamp(7.5rem, 14vh, 9rem) max(5vw, 16px) clamp(4rem, 8vh, 6rem);
+  }
+  .quote__inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+
+  /* ── Intro ── */
+  .quote__intro {
+    position: sticky;
+    top: 120px;
+  }
+  .quote__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text-light);
+    transition: color 0.2s ease;
+  }
+  .quote__back:hover { color: var(--color-ink); }
+  .quote__back svg,
+  .qform__btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .quote__title {
+    margin-top: 1.5rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.4rem, 4.6vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+  .quote__lead {
+    margin-top: 1.25rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--color-text-light);
+    max-width: 36ch;
+  }
+  .quote__mail {
+    margin-top: 2rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-text-light);
+  }
+  .quote__mail a {
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(70, 1, 250, 0.35);
+    text-underline-offset: 4px;
+  }
+  .quote__mail a:hover { text-decoration-color: var(--color-secondary); }
+
+  /* ── Formulario ── */
+  .qform {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: 22px;
+    background: #fff;
+    border: 1px solid rgba(30, 17, 60, 0.08);
+  }
+  .qfield {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .qfield--full,
+  .qform__foot { grid-column: 1 / -1; }
+  .qfield__label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .qfield__label em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--color-text-light);
+  }
+  .qfield input,
+  .qfield select,
+  .qfield textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(30, 17, 60, 0.16);
+    background: #F7F7FF;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+  .qfield input::placeholder,
+  .qfield textarea::placeholder { color: rgba(107, 91, 138, 0.7); }
+  .qfield select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%236B5B8A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+  }
+  .qfield select:invalid { color: rgba(107, 91, 138, 0.9); }
+  .qfield textarea { min-height: 150px; resize: vertical; }
+  .qfield input:hover,
+  .qfield select:hover,
+  .qfield textarea:hover { border-color: rgba(30, 17, 60, 0.3); }
+  .qfield input:focus,
+  .qfield select:focus,
+  .qfield textarea:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 3px rgba(70, 1, 250, 0.14);
+  }
+
+  .qform__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    margin-top: 0.3rem;
+  }
+  .qform__status {
+    flex: 1 1 220px;
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+  .qform__ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-secondary);
+    font-weight: 500;
+  }
+  .qform__ok svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .qform__ok[hidden],
+  .qform__err[hidden] { display: none; }
+  .qform__err { color: #C0392B; }
+  .qform__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 3.1rem;
+    padding: 0 1.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-secondary);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+  }
+  .qform__btn:hover { background: var(--color-secondary-hover); }
+  .qform__btn:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+  .qform__btn:disabled { opacity: 0.6; cursor: progress; }
+  .qform__btn svg { transition: transform 0.2s ease; }
+  .qform__btn:hover svg { transform: translateX(3px); }
+
+  @media (max-width: 900px) {
+    .quote__inner { grid-template-columns: minmax(0, 1fr); }
+    .quote__intro { position: static; }
+  }
+  @media (max-width: 560px) {
+    .qform { grid-template-columns: minmax(0, 1fr); }
+    .qform__btn { width: 100%; justify-content: center; }
+  }
+</style>
+
+<script>
+  /* ── Envío por Formspree, con estados de enviando / listo / error ── */
+  const form = document.querySelector<HTMLFormElement>('#formulario');
+  if (form) {
+    const btn = form.querySelector<HTMLButtonElement>('.qform__btn')!;
+    const label = form.querySelector<HTMLElement>('[data-btn-label]')!;
+    const ok = form.querySelector<HTMLElement>('.qform__ok')!;
+    const err = form.querySelector<HTMLElement>('.qform__err')!;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      ok.hidden = true;
+      err.hidden = true;
+      btn.disabled = true;
+      label.textContent = form.dataset.sending ?? '';
+      try {
+        const res = await fetch('https://formspree.io/f/mzdjkrwg', {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        ok.hidden = false;
+        form.reset();
+      } catch {
+        err.hidden = false;
+      } finally {
+        btn.disabled = false;
+        label.textContent = form.dataset.send ?? '';
+      }
+    });
+  }
+</script>

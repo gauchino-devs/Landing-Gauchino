@@ -1,231 +1,212 @@
 ---
-// Footer
+import { useTranslations } from '../i18n/utils';
+const lang = Astro.currentLocale ?? 'es';
+const t = useTranslations(lang);
+const base = lang === 'es' ? '/' : `/${lang}/`;
+const year = new Date().getFullYear();
+
+const links = [
+  { href: `${base}#servicios`, label: t['nav.servicios'] },
+  { href: `${base}#autopartes`, label: t['nav.autopartes'] },
+  { href: `${base}#proyectos`, label: t['nav.proyectos'] },
+  { href: `${base}#clientes`, label: t['nav.clientes'] },
+  { href: `${base}#contacto`, label: t['nav.contacto'] },
+];
+
+const socials = [
+  {
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/gauchino-software',
+    viewBox: '0 0 448 512',
+    d: 'M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.080v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z',
+  },
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/gauchino.software',
+    viewBox: '0 0 16 16',
+    d: 'M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.990 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.090.372-1.942C15.990 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.240.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.470 2.470 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.390-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.480 2.480 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.920.96.96 0 0 0 0-1.920zm-4.270 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z',
+  },
+  {
+    name: 'TikTok',
+    href: 'https://www.tiktok.com/@gauchino.software',
+    viewBox: '0 0 448 512',
+    d: 'M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z',
+  },
+];
 ---
-<footer class="footer">
-  <div class="footer__top">
-    <div class="footer__brand">
-      <span class="footer__logo">GAUCHINO</span>
-      <p class="footer__tagline">Soluciones tecnológicas para tu negocio.</p>
-    </div>
-    <div class="footer__contact-block">
-      <div class="footer__contact-info">
-        <span class="footer__contact-label">Contact us:</span>
-        <a href="mailto:gauchino@gauchino.com" class="footer__contact-email">gauchino@gauchino.com</a>
+<footer class="foot">
+  <div class="foot__inner">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <a href={base} aria-label="Gauchino">
+          <img src="/logonavbar.png" alt="Gauchino" width="150" height="33" loading="lazy" />
+        </a>
+        <p>{t['foot.tagline']}</p>
       </div>
-      <a href="/cotizar" class="footer__cta">Cotizar</a>
+
+      <div class="foot__cols">
+        <nav class="foot__col" aria-label={t['foot.nav']}>
+          <h3>{t['foot.nav']}</h3>
+          <ul>
+            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+
+        <div class="foot__col">
+          <h3>{t['foot.contact']}</h3>
+          <ul>
+            <li><a href="mailto:gauchino@gauchino.com">gauchino@gauchino.com</a></li>
+            <li><a href={`${base}cotizar`}>{t['nav.cotizar']}</a></li>
+          </ul>
+        </div>
+
+        <div class="foot__col">
+          <h3>{t['foot.social']}</h3>
+          <ul class="foot__socials">
+            {socials.map((s) => (
+              <li>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
+                  <svg viewBox={s.viewBox} aria-hidden="true"><path d={s.d} /></svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <div class="footer__divider"></div>
-
-  <div class="footer__bottom">
-    <nav class="footer__nav">
-      <a href="/#servicios">Servicios</a>
-      <a href="/#soluciones">Soluciones</a>
-      <a href="/#clientes">Clientes</a>
-      <a href="/#contacto">Contacto</a>
-    </nav>
-
-    <ul class="footer__socials">
-      <li>
-        <a href="https://www.linkedin.com/company/gauchino-software" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 448 512">
-            <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
-          </svg>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.instagram.com/gauchino.software" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-            <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
-          </svg>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.tiktok.com/@gauchino.software" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="social-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 448 512">
-            <path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/>
-          </svg>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.youtube.com/@gauchino" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 576 512">
-            <path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/>
-          </svg>
-        </a>
-      </li>
-    </ul>
-
-    <p class="footer__copy">© 2034 Gauchino. Todos los derechos reservados.</p>
+    <div class="foot__bottom">
+      <p>© {year} Gauchino. {t['foot.rights']}</p>
+      <a href="#" class="foot__top-link">
+        {t['foot.top']}
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4.5M5.5 9 10 4.5 14.5 9" /></svg>
+      </a>
+    </div>
   </div>
 </footer>
 
 <style>
-  .footer {
-    background-color: var(--color-primary);
-    color: rgba(255, 255, 255, 0.6);
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  .foot {
+    background: var(--color-ink);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.62);
+    padding: clamp(3.5rem, 6vw, 4.5rem) max(5vw, 16px) 1.75rem;
   }
-
-  .footer__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 2.5rem 2rem;
-    max-width: var(--max-width);
+  .foot__inner {
+    max-width: 1240px;
     margin: 0 auto;
-    gap: 2rem;
-    flex-wrap: wrap;
   }
 
-  .footer__logo {
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: #fff;
+  .foot__top {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2.5rem 4rem;
+    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .foot__brand img {
     display: block;
-    margin-bottom: 0.3rem;
-    letter-spacing: 0.04em;
-    font-family: var(--font-display);
+    height: 34px;
+    width: auto;
+  }
+  .foot__brand p {
+    margin-top: 1.1rem;
+    max-width: 32ch;
+    font-size: 0.98rem;
+    line-height: 1.55;
   }
 
-  .footer__tagline {
-    font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.4);
-  }
-
-  .footer__contact-block {
-    display: flex;
-    align-items: center;
+  .foot__cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, auto));
+    justify-content: space-between;
     gap: 2rem;
-    flex-wrap: wrap;
   }
-
-  .footer__contact-info {
+  .foot__col h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+  .foot__col ul {
+    list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.7rem;
   }
-
-  .footer__contact-label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.35);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+  .foot__col a {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.62);
+    transition: color 0.2s ease;
   }
+  .foot__col a:hover { color: #fff; }
 
-  .footer__contact-email {
-    font-size: 0.88rem;
-    color: rgba(255, 255, 255, 0.65);
-    font-weight: 500;
-    transition: color 0.2s;
+  .foot__socials {
+    flex-direction: row !important;
+    gap: 0.5rem !important;
   }
-
-  .footer__contact-email:hover {
-    color: var(--color-secondary-light);
+  .foot__socials a {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
-
-  .footer__cta {
-    display: inline-block;
-    padding: 0.6rem 1.4rem;
-    background-color: var(--color-secondary);
+  .foot__socials a:hover {
+    background: var(--color-secondary);
     color: #fff;
-    border-radius: var(--radius);
-    font-weight: 600;
-    font-size: 0.88rem;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-    white-space: nowrap;
+  }
+  .foot__socials svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
   }
 
-  .footer__cta:hover {
-    background-color: var(--color-secondary-hover);
-    transform: translateY(-1px);
-  }
-
-  .footer__divider {
-    border: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    max-width: var(--max-width);
-    margin: 0 auto;
-  }
-
-  .footer__bottom {
+  .foot__bottom {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.25rem 2rem;
-    max-width: var(--max-width);
-    margin: 0 auto;
-    gap: 1.5rem;
+    gap: 1rem;
     flex-wrap: wrap;
-  }
-
-  .footer__nav {
-    display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-  }
-
-  .footer__nav a {
-    font-size: 0.85rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.88rem;
     color: rgba(255, 255, 255, 0.45);
-    transition: color 0.2s;
   }
-
-  .footer__nav a:hover {
-    color: rgba(255, 255, 255, 0.85);
-  }
-
-  .footer__socials {
-    display: flex;
-    gap: 0.5rem;
-    list-style: none;
+  .foot__top-link {
+    display: inline-flex;
     align-items: center;
+    gap: 0.4rem;
+    color: rgba(255, 255, 255, 0.62);
+    transition: color 0.2s ease;
+  }
+  .foot__top-link:hover { color: #fff; }
+  .foot__top-link svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  .social-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.07);
-    color: rgba(255, 255, 255, 0.5);
-    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  .foot a:focus-visible {
+    outline: 2px solid var(--color-secondary-light);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
-  .social-icon:hover {
-    background: var(--color-secondary);
-    color: #fff;
-    transform: translateY(-2px);
+  @media (max-width: 860px) {
+    .foot__top { grid-template-columns: minmax(0, 1fr); }
   }
-
-  .footer__copy {
-    font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.28);
-    white-space: nowrap;
-  }
-
-  @media (max-width: 768px) {
-    .footer__top {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 2rem 1.5rem;
-      gap: 1.5rem;
-    }
-    .footer__contact-block {
-      gap: 1.25rem;
-    }
-    .footer__bottom {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 1.25rem 1.5rem;
-      gap: 1rem;
-    }
-    .footer__copy {
-      padding-top: 0.5rem;
-    }
+  @media (max-width: 520px) {
+    /* Secciones y Redes lado a lado; Contacto (mail largo) abajo a todo el ancho */
+    .foot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .foot__col:nth-child(2) { grid-column: 1 / -1; order: 3; }
+    /* Lugar para que el botón de WhatsApp no tape el copyright */
+    .foot { padding-bottom: 6rem; }
+    .foot__bottom { flex-direction: column; align-items: flex-start; }
   }
 </style>

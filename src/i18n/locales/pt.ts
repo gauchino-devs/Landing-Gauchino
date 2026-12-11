@@ -2,9 +2,12 @@ export default {
   // Navbar
   'nav.servicios': 'Serviços',
   'nav.soluciones': 'Soluções',
+  'nav.autopartes': 'Autopeças',
+  'nav.proyectos': 'Projetos',
   'nav.clientes': 'Clientes',
   'nav.contacto': 'Contato',
   'nav.cotizar': 'Orçamento',
+  'nav.menu': 'Menu',
 
   // Hero
   'hero.title1': 'Criando as melhores',
@@ -12,6 +15,10 @@ export default {
   'hero.subtitle': 'Rápido, confiável e próximo.',
   'hero.cta1': 'Pedir orçamento',
   'hero.cta2': 'Contato',
+  'hero.specialty1': 'Especialistas em sistemas para',
+  'hero.specialty2': 'autopeças.',
+  'hero.tape1': 'Software sob medida|IA|Automações|Cloud|Integrações|Mobile|ERP/CRM|Web design',
+  'hero.tape2': 'Autopeças|Controle de estoque|Vendas|Orçamentos|Gestão de clientes',
   'hero.stat1.value': '100%',
   'hero.stat1.label': 'Satisfação',
   'hero.stat2.value': '100%',
@@ -42,6 +49,12 @@ export default {
   'serv.sup.title': 'Suporte',
   'serv.sup.desc': 'Acompanhamento técnico contínuo para que seu produto nunca pare.',
 
+  // Autopartes
+  'auto.title1': 'Somos especialistas em',
+  'auto.title2': 'autopeças',
+  'auto.lead': 'Conhecemos o setor e desenvolvemos ferramentas para o trabalho do dia a dia.',
+  'auto.items': 'Cotação de sinistros para seguradoras|Listas de preços de fornecedores|Estoque em vários depósitos|Faturamento eletrônico ARCA|Vendas no MercadoLibre',
+
   // CTA
   'cta.title': 'Pronto para transformar seu negócio com software sob medida?',
   'cta.desc': 'Conte-nos sua ideia e ajudamos a transformá-la em uma solução real. Sem rodeios, sem tecnicismos.',
@@ -67,6 +80,8 @@ export default {
   'cli.stat4.label': 'Inovação',
   'cli.reviews.heading': 'O que dizem os que trabalharam conosco?',
   'cli.review1.author': 'Kevin — Futuro Materiales',
+  'cli.review0.text': '"Precisávamos de um sistema pensado para o setor e a Gauchino entendeu desde o primeiro dia. Hoje cotamos, controlamos o estoque e faturamos tudo em um só lugar."',
+  'cli.review0.author': 'Martín — APEX',
   'cli.review1.text': '"A Gauchino criou um sistema que se adaptou exatamente à forma como trabalhamos. Simples, rápido e direto. Mudou nosso dia a dia."',
   'cli.review2.author': 'Matías — Principado Ciudad Náutica',
   'cli.review2.text': '"Desde que começamos com a Gauchino, a equipe esteve sempre por perto. Entenderam o que precisávamos e fizeram acontecer."',
@@ -74,6 +89,16 @@ export default {
   'cli.cta.btn': 'Entre em contato',
 
   // Contacto
+  'proj.title': 'Projetos',
+  'proj.lead': 'Alguns dos sistemas que desenvolvemos e mantemos.',
+  'proj.p1.desc': 'Sistema de gestão para autopeças: cotação de sinistros para seguradoras, listas de preços de fornecedores, estoque em vários depósitos e faturamento eletrônico.',
+  'proj.p1.tags': 'ERP|Autopeças|ARCA',
+  'proj.p2.desc': 'Conecta o sistema de gestão ao MercadoLibre e à Tienda Nube: publica peças com fotos e compatibilidades, sincroniza o estoque entre contas e traz as vendas.',
+  'proj.p2.tags': 'Integrações|MercadoLibre|Tienda Nube',
+  'proj.p3.desc': 'Gestão de estoque para distribuidoras de materiais: vários depósitos, remessas, pedidos de venda, devoluções e relatórios.',
+  'proj.p3.tags': 'Estoque|Depósitos|Materiais',
+  'proj.p4.desc': 'Gestão de obras para construtoras: orçamentos por etapa, pedidos de materiais, mão de obra e andamento de cada projeto.',
+  'proj.p4.tags': 'Obras|Orçamentos|Construção',
   'con.title': 'Vamos começar a construir algo juntos',
   'con.subtitle': 'Conte-nos sua ideia, problema ou projeto.',
   'con.subtitle2': 'Respondemos em menos de 24hs.',
@@ -85,4 +110,13 @@ export default {
   'con.resp.value': 'Mesmo Dia — Menos de 24hs',
   'con.cta.label': 'Busca rapidez na solução?',
   'con.cta.btn': 'Orçamento',
+  'con.sending': 'Enviando…',
+  'con.success': 'Pronto, recebemos sua mensagem. Respondemos em menos de 24 h.',
+  'con.error': 'Não conseguimos enviar. Tente de novo ou escreva por e-mail.',
+  'foot.tagline': 'Software sob medida para empresas. Especialistas em autopeças.',
+  'foot.nav': 'Seções',
+  'foot.contact': 'Contato',
+  'foot.social': 'Redes',
+  'foot.rights': 'Todos os direitos reservados.',
+  'foot.top': 'Voltar ao topo',
 } as const;
