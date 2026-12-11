@@ -10,6 +10,7 @@ WORKDIR /app
 # Copiar archivos de dependencias
 COPY package*.json ./
 COPY pnpm-lock.yaml ./
+COPY pnpm-workspace.yaml ./
 
 # Instalar dependencias con pnpm
 RUN pnpm install
