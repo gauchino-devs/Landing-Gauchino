@@ -1,0 +1,274 @@
+---
+import { useTranslations } from '../../i18n/utils';
+const t = useTranslations(Astro.currentLocale ?? 'es');
+
+// Proyectos. image: ruta en /public, o null mientras no haya imagen
+const projects = [
+  { name: 'APEX', desc: t['proj.p1.desc'], tags: t['proj.p1.tags'].split('|'), image: '/autopartes-app.png' },
+  { name: 'Integrador',         desc: t['proj.p2.desc'], tags: t['proj.p2.tags'].split('|'), image: '/integrador.png' },
+  { name: 'Stockeate',          desc: t['proj.p3.desc'], tags: t['proj.p3.tags'].split('|'), image: '/stockeate-app.png' },
+  { name: 'Presupuestate',      desc: t['proj.p4.desc'], tags: t['proj.p4.tags'].split('|'), image: '/presupuestate-app.png' },
+];
+---
+<section id="proyectos" class="proj" data-nav="light">
+  <div class="proj__head">
+    <h2 class="proj__title"><span class="proj__line"><span>{t['proj.title']}</span></span></h2>
+    <p class="proj__lead" data-proj-lead>{t['proj.lead']}</p>
+  </div>
+
+  <!-- Compu: la fila se mueve con el scroll. Celular: se desliza con el dedo -->
+  <div class="proj__viewport" data-proj-viewport>
+    <ul class="proj__track" data-proj-track>
+      {projects.map((p) => (
+        <li class="card">
+          <div class="card__text">
+            <h3 class="card__name">{p.name}</h3>
+            <p class="card__desc">{p.desc}</p>
+            <ul class="card__tags">
+              {p.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+          </div>
+          <div class="card__shot">
+            {p.image
+              ? <img src={p.image} alt={p.name} loading="lazy" />
+              : <span class="card__placeholder" aria-hidden="true">{p.name}</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="proj__progress" aria-hidden="true"><span data-proj-bar></span></div>
+</section>
+
+<style>
+  .proj {
+    background: var(--color-white);
+    color: var(--color-ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(4.5rem, 9vh, 6rem) 0 clamp(3rem, 6vh, 4.5rem);
+    overflow: clip;
+  }
+
+  /* ── Encabezado ── */
+  .proj__head {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 max(5vw, 16px);
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem 3rem;
+    flex-wrap: wrap;
+  }
+  .proj__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 4.4vw, 3.9rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+  .proj__line { display: block; overflow: hidden; padding-bottom: 0.18em; margin-bottom: -0.12em; }
+  .proj__line > span { display: inline-block; }
+  .proj__lead {
+    max-width: 36ch;
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: var(--color-text-light);
+    padding-bottom: 0.4rem;
+  }
+
+  /* ── Fila de tarjetas ── */
+  .proj__viewport {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+  .proj__track {
+    list-style: none;
+    display: flex;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    /* que la primera tarjeta arranque alineada con el título */
+    padding: 0 max(5vw, 16px, calc((100vw - 1240px) / 2 + 5vw));
+    width: max-content;
+  }
+
+  .card {
+    flex: 0 0 auto;
+    width: min(1040px, 82vw);
+    min-height: clamp(340px, 52vh, 520px);
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    padding: clamp(1.25rem, 2.4vw, 1.75rem);
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid rgba(30, 17, 60, 0.08);
+  }
+  .card__text {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(0.5rem, 1.5vw, 1rem) 0 clamp(0.5rem, 1.5vw, 1rem) clamp(0.25rem, 1vw, 0.75rem);
+  }
+  .card__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.7rem, 2.8vw, 2.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .card__desc {
+    margin-top: 1rem;
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: var(--color-text-light);
+    max-width: 38ch;
+  }
+  .card__tags {
+    list-style: none;
+    margin-top: auto;
+    padding-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .card__tags li {
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.35rem 0.7rem;
+    border-radius: 8px;
+    background: rgba(30, 17, 60, 0.06);
+  }
+  .card__shot {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--color-ink);
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+  }
+  .card__shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* Con imagen: el recuadro toma las proporciones de la foto (sin recortes) */
+  .card__shot:has(img) {
+    align-self: center;
+    min-height: 0;
+    background: none;
+  }
+  .card__shot:has(img) img { height: auto; }
+  /* Mientras no haya imagen: el nombre en grande sobre el violeta oscuro */
+  .card__placeholder {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    letter-spacing: -0.03em;
+    color: var(--color-secondary-light);
+    text-align: center;
+    padding: 1rem;
+  }
+
+  /* ── Progreso ── */
+  .proj__progress {
+    max-width: calc(1240px - 10vw);
+    margin: clamp(1.75rem, 3vw, 2.5rem) auto 0;
+    width: calc(100% - 2 * max(5vw, 16px));
+    height: 2px;
+    background: rgba(30, 17, 60, 0.1);
+  }
+  .proj__progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--color-secondary);
+  }
+
+  /* Celular (o sin animaciones): fila que se desliza con el dedo */
+  .proj.is-swipe .proj__viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    scroll-padding: 0 max(5vw, 16px);
+  }
+  .proj.is-swipe .proj__viewport::-webkit-scrollbar { display: none; }
+  .proj.is-swipe .card { scroll-snap-align: start; }
+
+  @media (max-width: 900px) {
+    .card {
+      width: 84vw;
+      min-height: 0;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .card__shot { order: -1; min-height: 0; }
+    .card__shot:not(:has(img)) { aspect-ratio: 16 / 10; }
+    .card__text { padding: 0.25rem 0.25rem 0.5rem; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.getElementById('proyectos');
+  if (section) {
+    const viewport = section.querySelector<HTMLElement>('[data-proj-viewport]')!;
+    const track = section.querySelector<HTMLElement>('[data-proj-track]')!;
+    const bar = section.querySelector<HTMLElement>('[data-proj-bar]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const mm = gsap.matchMedia();
+
+    // Compu con animaciones: la sección queda fija y la fila avanza con el scroll
+    mm.add('(min-width: 901px)', () => {
+      if (reduce) {
+        section.classList.add('is-swipe');
+        return () => section.classList.remove('is-swipe');
+      }
+      const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+      gsap.to(track, {
+        x: () => -distance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: () => `+=${distance()}`,
+          pin: true,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => { bar.style.width = `${self.progress * 100}%`; },
+        },
+      });
+    });
+
+    // Celular: se desliza con el dedo; la barra sigue el deslizamiento
+    mm.add('(max-width: 900px)', () => {
+      section.classList.add('is-swipe');
+      const onSwipe = () => {
+        const max = viewport.scrollWidth - viewport.clientWidth;
+        bar.style.width = `${max > 0 ? (viewport.scrollLeft / max) * 100 : 0}%`;
+      };
+      viewport.addEventListener('scroll', onSwipe, { passive: true });
+      return () => {
+        section.classList.remove('is-swipe');
+        viewport.removeEventListener('scroll', onSwipe);
+      };
+    });
+
+    // Entrada del título
+    if (!reduce) {
+      gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        scrollTrigger: { trigger: section, start: 'top 70%', once: true },
+      })
+        .from(section.querySelectorAll('.proj__line > span'), { yPercent: 105, duration: 0.9 })
+        .from('[data-proj-lead]', { opacity: 0, y: 16, duration: 0.6 }, 0.3);
+    }
+  }
+</script>

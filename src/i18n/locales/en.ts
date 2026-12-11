@@ -2,9 +2,12 @@ export default {
   // Navbar
   'nav.servicios': 'Services',
   'nav.soluciones': 'Solutions',
+  'nav.autopartes': 'Auto parts',
+  'nav.proyectos': 'Projects',
   'nav.clientes': 'Clients',
   'nav.contacto': 'Contact',
   'nav.cotizar': 'Get a Quote',
+  'nav.menu': 'Menu',
 
   // Hero
   'hero.title1': 'Building the best',
@@ -12,6 +15,10 @@ export default {
   'hero.subtitle': 'Fast, reliable and close to you.',
   'hero.cta1': 'Get a quote',
   'hero.cta2': 'Contact us',
+  'hero.specialty1': 'Specialists in systems for',
+  'hero.specialty2': 'auto parts stores.',
+  'hero.tape1': 'Custom software|AI|Automation|Cloud|Integrations|Mobile|ERP/CRM|Web design',
+  'hero.tape2': 'Auto parts|Stock control|Sales|Quotes|Customer management',
   'hero.stat1.value': '100%',
   'hero.stat1.label': 'Satisfaction',
   'hero.stat2.value': '100%',
@@ -42,6 +49,12 @@ export default {
   'serv.sup.title': 'Support',
   'serv.sup.desc': 'Continuous technical support so your product never stops.',
 
+  // Autopartes
+  'auto.title1': 'We specialize in',
+  'auto.title2': 'auto parts',
+  'auto.lead': 'We know the trade and build tools for everyday work.',
+  'auto.items': 'Insurance claim quotes|Supplier price lists|Multi-warehouse stock|ARCA electronic invoicing|MercadoLibre sales',
+
   // CTA
   'cta.title': 'Ready to transform your business with custom software?',
   'cta.desc': 'Tell us your idea and we will help you turn it into a real solution. No fuss, no jargon.',
@@ -67,6 +80,8 @@ export default {
   'cli.stat4.label': 'Innovation',
   'cli.reviews.heading': 'What do those who worked with us say?',
   'cli.review1.author': 'Kevin — Futuro Materiales',
+  'cli.review0.text': '"We needed a system built for our trade and Gauchino got it from day one. Today we quote, track stock and invoice everything from one place."',
+  'cli.review0.author': 'Martín — APEX',
   'cli.review1.text': '"Gauchino created a system that adapted exactly to how we work. Simple, fast and straightforward. It changed our day to day."',
   'cli.review2.author': 'Matías — Principado Ciudad Náutica',
   'cli.review2.text': '"Since we started with Gauchino, the team was always close. They understood what we needed and made it happen."',
@@ -74,6 +89,16 @@ export default {
   'cli.cta.btn': 'Contact us',
 
   // Contacto
+  'proj.title': 'Projects',
+  'proj.lead': 'Some of the systems we build and maintain.',
+  'proj.p1.desc': 'Management system for auto parts businesses: insurance claim quotes, supplier price lists, multi-warehouse stock and electronic invoicing.',
+  'proj.p1.tags': 'ERP|Auto parts|ARCA',
+  'proj.p2.desc': 'Connects the management system with MercadoLibre and Tienda Nube: publishes parts with photos and fitments, syncs stock across accounts and brings in sales.',
+  'proj.p2.tags': 'Integrations|MercadoLibre|Tienda Nube',
+  'proj.p3.desc': 'Stock management for building materials distributors: multiple warehouses, delivery notes, sales orders, returns and reports.',
+  'proj.p3.tags': 'Stock|Warehouses|Materials',
+  'proj.p4.desc': 'Project management for construction companies: budgets per stage, material orders, labor and progress of each project.',
+  'proj.p4.tags': 'Projects|Budgets|Construction',
   'con.title': "Let's start building something together",
   'con.subtitle': 'Tell us your idea, problem or project.',
   'con.subtitle2': 'We respond in less than 24hs.',
@@ -85,4 +110,13 @@ export default {
   'con.resp.value': 'Same Day — Less than 24hs',
   'con.cta.label': 'Looking for a fast solution?',
   'con.cta.btn': 'Get a quote',
+  'con.sending': 'Sending…',
+  'con.success': 'Done, we got your message. We will reply within 24 hours.',
+  'con.error': 'We could not send it. Try again or email us.',
+  'foot.tagline': 'Custom software for businesses. Specialists in auto parts.',
+  'foot.nav': 'Sections',
+  'foot.contact': 'Contact',
+  'foot.social': 'Social',
+  'foot.rights': 'All rights reserved.',
+  'foot.top': 'Back to top',
 } as const;

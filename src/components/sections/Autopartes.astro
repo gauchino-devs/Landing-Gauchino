@@ -1,0 +1,288 @@
+---
+import { useTranslations } from '../../i18n/utils';
+const lang = Astro.currentLocale ?? 'es';
+const t = useTranslations(lang);
+const items = t['auto.items'].split('|');
+
+// Rayos de las llantas (5 por rueda)
+const spokes = Array.from({ length: 5 }, (_, i) => (i * 72 * Math.PI) / 180);
+const wheels = [160, 460];
+
+// Íconos de línea, en el mismo orden que auto.items
+const icons = [
+  // cotización de siniestros: documento con tilde
+  '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/>',
+  // listas de precios: etiqueta
+  '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  // stock en depósitos: cajas
+  '<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-7h10v7"/><path d="M7 17.5h10"/>',
+  // facturación electrónica: comprobante
+  '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  // MercadoLibre: bolsa de compra
+  '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+];
+---
+<section id="autopartes" class="auto">
+  <div class="auto__head">
+    <div class="auto__copy">
+      <h2 class="auto__title">
+        <span class="auto__line"><span class="auto__kicker">{t['auto.title1']}</span></span>
+        <span class="auto__line"><span class="auto__main">{t['auto.title2']}</span></span>
+      </h2>
+      <p class="auto__lead" data-auto-lead>{t['auto.lead']}</p>
+    </div>
+
+    <!-- Lo que resolvemos, como el menú lateral de un sistema -->
+    <div class="menu" data-menu>
+      <ul class="menu__list">
+        {items.map((item, i) => (
+          <li class="menu__item" data-mod>
+            <svg class="menu__icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[i] ?? icons[0]} />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Ruta: solo el auto, que la recorre con el scroll -->
+  <div class="road" data-road>
+    <div class="road__scene" data-scene>
+      <div class="car" data-car aria-hidden="true">
+        <svg viewBox="0 0 600 200">
+          <ellipse class="car__shadow" cx="300" cy="196" rx="250" ry="5" />
+          <!-- carrocería -->
+          <path class="car__body"
+            d="M40 150 C38 128 48 118 70 114 L110 108 C140 76 175 58 230 54 L330 52 C375 52 405 70 440 98 L520 110 C552 115 566 126 568 142 L568 152 C568 158 563 162 556 162 L500 162 A40 40 0 0 0 420 162 L200 162 A40 40 0 0 0 120 162 L52 162 C45 162 40 158 40 150 Z" />
+          <!-- vidrios -->
+          <path class="car__glass" d="M128 108 C155 82 185 68 230 66 L285 66 L285 106 Z" />
+          <path class="car__glass" d="M298 66 L330 65 C365 66 392 82 418 104 L298 106 Z" />
+          <!-- espejo, puerta, manijas -->
+          <path class="car__body" d="M418 96 L432 93 L435 104 L421 106 Z" />
+          <path class="car__detail" d="M291 112 L289 158" />
+          <path class="car__detail" d="M312 122 H330" />
+          <path class="car__detail" d="M232 122 H250" />
+          <path class="car__detail" d="M60 140 H110" />
+          <!-- ópticas -->
+          <path class="car__light" d="M540 118 L563 125 L561 133 L538 128 Z" />
+          <path class="car__light car__light--rear" d="M44 121 L62 117 L60 131 L44 133 Z" />
+          <!-- ruedas -->
+          {wheels.map((cx) => (
+            <g>
+              <circle class="car__tire" cx={cx} cy="162" r="32" />
+              <g class="car__rim" data-rim={cx}>
+                <circle class="car__rim-ring" cx={cx} cy="162" r="18" />
+                {spokes.map((a) => (
+                  <path class="car__spoke" d={`M${cx} 162 L${(cx + Math.cos(a) * 18).toFixed(1)} ${(162 + Math.sin(a) * 18).toFixed(1)}`} />
+                ))}
+                <circle class="car__hub" cx={cx} cy="162" r="4" />
+              </g>
+            </g>
+          ))}
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .auto {
+    background: var(--color-ink);
+    color: #fff;
+    padding: clamp(4rem, 7vw, 5.5rem) 0 clamp(3rem, 5vw, 4rem);
+    overflow: clip;
+  }
+
+  /* ── Encabezado ── */
+  .auto__head {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 max(5vw, 16px);
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .auto__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 4.4vw, 3.9rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+  .auto__line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.18em;
+    margin-bottom: -0.12em;
+  }
+  .auto__line > span { display: inline-block; }
+  .auto__kicker {
+    font-size: 0.5em;
+    letter-spacing: -0.02em;
+  }
+  .auto__main { color: var(--color-secondary-light); }
+  .auto__lead {
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.72);
+    max-width: 34ch;
+    margin-top: 1.5rem;
+  }
+
+  /* ── Menú del sistema ── */
+  .menu {
+    padding: 0.6rem;
+    border-radius: 18px;
+    background: #281850;
+    border: 1px solid rgba(204, 175, 255, 0.12);
+  }
+  .menu__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .menu__item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.85rem 1rem;
+    border-radius: 11px;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .menu__icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--color-secondary-light);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ── Ruta ── */
+  .road {
+    position: relative;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    overflow: hidden;
+  }
+  .road__scene {
+    position: relative;
+    width: 100%;
+    height: clamp(90px, 9vw, 125px);
+    will-change: transform;
+  }
+  /* línea del camino, punteada */
+  .road__scene::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0 22px, transparent 22px 40px);
+  }
+
+
+  /* ── Auto ── */
+  .car {
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: clamp(220px, 24vw, 340px);
+    z-index: 1;
+    will-change: transform;
+  }
+  .car svg { display: block; width: 100%; height: auto; }
+  .car__body { fill: var(--color-secondary); }
+  .car__glass { fill: #2D1B5A; }
+  .car__detail {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0.45;
+  }
+  .car__light { fill: var(--color-secondary-light); }
+  .car__light--rear { fill: #ff7a7a; }
+  .car__tire { fill: #0c0718; }
+  .car__rim-ring {
+    fill: none;
+    stroke: var(--color-secondary-light);
+    stroke-width: 3;
+  }
+  .car__spoke {
+    stroke: var(--color-secondary-light);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .car__hub { fill: var(--color-secondary-light); }
+  .car__shadow { fill: rgba(0, 0, 0, 0.35); }
+
+  /* Sin movimiento: el auto queda quieto en el centro */
+  .road.is-static .car { left: 50%; transform: translateX(-50%); }
+
+  @media (max-width: 860px) {
+    .auto__head { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.getElementById('autopartes');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (section) {
+    const road  = section.querySelector<HTMLElement>('[data-road]')!;
+    const car   = section.querySelector<HTMLElement>('[data-car]')!;
+    const rims  = section.querySelectorAll<SVGGElement>('[data-rim]');
+
+    if (reduce) {
+      road.classList.add('is-static');
+    } else {
+      /* ── Entrada: título línea por línea, texto y carteles que se levantan ── */
+      const intro = gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        scrollTrigger: { trigger: section, start: 'top 70%', once: true },
+      });
+      intro
+        .from(section.querySelectorAll('.auto__line > span'), { yPercent: 105, duration: 0.9, stagger: 0.12 })
+        .from('[data-auto-lead]', { opacity: 0, y: 16, duration: 0.6 }, 0.35)
+        .from('[data-menu]', { opacity: 0, y: 24, duration: 0.7 }, 0.4);
+
+
+      /* ── Recorrido: el auto cruza la ruta mientras se baja ── */
+      // Distancia que recorre el auto (de afuera por la izquierda hasta afuera por la derecha)
+      const travel = () => road.offsetWidth + car.offsetWidth;
+      // Vueltas de rueda acordes a la distancia: diámetro de la cubierta = 64/600 del ancho del auto
+      const turns = () => (travel() / (Math.PI * car.offsetWidth * (64 / 600))) * 360;
+
+      const trigger = {
+        trigger: road,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+      };
+
+      gsap.fromTo(car, { x: () => -car.offsetWidth }, { x: () => travel() - car.offsetWidth, ease: 'none', scrollTrigger: trigger });
+      rims.forEach((rim) => {
+        gsap.to(rim, {
+          rotation: () => turns(),
+          svgOrigin: `${rim.dataset.rim} 162`,
+          ease: 'none',
+          scrollTrigger: trigger,
+        });
+      });
+    }
+  }
+</script>
