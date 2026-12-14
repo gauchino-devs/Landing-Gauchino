@@ -13,7 +13,7 @@ COPY pnpm-lock.yaml ./
 COPY pnpm-workspace.yaml ./
 
 # Instalar dependencias con pnpm
-RUN pnpm install
+RUN pnpm install --frozen-lockfile
 
 # Copiar código fuente
 COPY . .
