@@ -93,7 +93,7 @@ jobs:
 
           # Test connectivity (no falla el deploy, solo avisa)
           sleep 10
-          sudo docker exec gauchino-landing curl -f http://localhost:80 || echo "Gauchino health check failed"
+          sudo docker exec gauchino-landing wget -q -O /dev/null http://localhost:80 && echo "Gauchino health check OK" || echo "Gauchino health check failed"
 
           # Clean up unused images
           sudo docker image prune -f
