@@ -87,9 +87,9 @@ jobs:
 
           # Stop and remove existing containers, then start the new ones
           cd /opt/devops/presupuestate
-          sudo docker-compose -f docker-compose-presupuestate.yml down || true
-          sudo docker-compose -f docker-compose-presupuestate.yml up -d
-          sudo docker-compose -f docker-compose-presupuestate.yml ps
+          sudo docker compose -f docker-compose-presupuestate.yml down || true
+          sudo docker compose -f docker-compose-presupuestate.yml up -d
+          sudo docker compose -f docker-compose-presupuestate.yml ps
 
           # Test connectivity (no falla el deploy, solo avisa)
           sleep 10

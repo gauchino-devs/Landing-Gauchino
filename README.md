@@ -46,6 +46,7 @@ Secrets requeridos en el repo (*Settings → Secrets and variables → Actions*)
 |---|---|---|
 | `ERR_PNPM_IGNORED_BUILDS` en el job *build* | `pnpm install` sin `allowBuilds` aprobado | Que el Dockerfile copie `pnpm-workspace.yaml` antes de `pnpm install` (ya resuelto) |
 | `dial tcp ***:22: i/o timeout` en el job *deploy* | La EC2 de `AWS_EC2_HOST` no es alcanzable: IP cambiada o sin Elastic IP, instancia detenida, o el puerto 22 cerrado en el security group | Verificar que la instancia esté `running`, que `AWS_EC2_HOST` sea su IP actual (conviene una Elastic IP) y que el SG permita 22 desde GitHub |
+| `sudo: docker-compose: command not found` en el job *deploy* | La EC2 tiene Docker Compose v2 (plugin: `docker compose`), no el binario viejo `docker-compose` | El workflow usa `docker compose` (sin guion) |
 | `pages build and deployment` en rojo | GitHub Pages está activado (build Jekyll) pero este repo no se publica ahí | Desactivar Pages: *Settings → Pages → Unpublish* (el sitio se sirve desde la EC2, no desde Pages) |
 
 El job *build* sube la imagen a ECR aunque *deploy* falle, así que un deploy en rojo no implica que el build esté roto.
